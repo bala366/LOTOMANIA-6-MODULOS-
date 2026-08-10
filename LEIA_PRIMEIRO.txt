@@ -1,0 +1,72 @@
+LOTOMANIA LARANJA — 4 MÓDULOS — JOGO + PDF
+
+BASE: o projeto que compilou corretamente.
+
+AGORA TODOS OS MÓDULOS GERAM JOGO FINAL DE 50 NA TELA.
+
+MÓDULO 1
+- 4.950 duplas
+- ranking
+- jogo final 40 das 80 falhas + 10 das 20, ponderado pelas melhores duplas
+- PDF colorido
+
+MÓDULO 2
+- duas candidatas de 16 dentro das 80 falhas = 32
+- melhor 18 das 20 do último resultado
+- jogo final 32 + 18 = 50
+- PDF colorido
+
+MÓDULO 3
+- 24.040.016 tijolinhos de 5
+- ranking dos melhores
+- jogo final
+- PDF colorido
+
+MÓDULO 4
+- núcleos históricos exatos de 10
+- evolução dos últimos 5 concursos
+- grupos 4 das 80 + 1 das 20
+- jogo final
+- PDF colorido
+
+PDF:
+botão SALVAR VOLANTE PDF COLORIDO
+Android moderno: Download/LOTOMANIA_PDF
+
+ESTRUTURA DE COMPILAÇÃO NÃO FOI ALTERADA:
+Java 17
+Gradle 8.9
+Módulo app
+gradle clean :app:assembleDebug --stacktrace
+
+
+MÓDULO 5 — CAMPEÃO DUPLO: JOGO + ESPELHO
+- Procura uma divisão 50/50 do universo.
+- Jogo e espelho recebem score independente.
+- O lado mais fraco tem peso principal no ranking.
+- Diferença excessiva entre os dois lados é penalizada.
+- Cada linha de 10 fica 5 dezenas no jogo e 5 no espelho.
+- Usa histórico completo + janela recente.
+- Mostra melhor pontuação histórica e quantidade de 16+ de cada lado.
+- Gera PDF de 2 páginas: jogo campeão e espelho campeão.
+
+
+CORREÇÃO MÓDULO 5
+- Corrigido erro: length=50; index=50.
+- A otimização agora testa uma troca por vez e sempre restaura o conjunto.
+- O jogo permanece com exatamente 50 dezenas em todas as etapas.
+- O espelho é validado para ter exatamente 50 dezenas únicas.
+
+M5 FIX 2: Módulo 5 refeito usando TreeSet/ArrayList durante otimização; vetor de 50 só é criado após validar cardinalidade. Tela mostra 'M5 FIX 2'.
+
+
+MÓDULO 6 — BORDAS + 80 FALHAS + GRUPOS
+- Borda 1: 36 -> 16 sortear / 20 falhar.
+- Borda 2: 28 -> 10 sortear / 18 falhar.
+- Borda 3: 20 -> 10 sortear / 10 falhar.
+- Borda 4: 12 -> 10 sortear / 2 falhar.
+- Borda 5: 4 -> 4 sortear / 0 falhar.
+- Foco principal nas 80 falhas atuais.
+- Consulta Puro Par, Puro Ímpar, Primo/Fibonacci e guias históricos de falha.
+- Relatório por borda mostra grupos, presença nas 80 falhas e seleção final.
+- PDF de 3 páginas: jogo, espelho e estudo.
