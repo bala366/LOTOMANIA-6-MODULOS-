@@ -1,0 +1,73 @@
+name: COMPILAR APK LOTOMANIA 6 MODULOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Localizar projeto Android
+        id: projeto
+        shell: bash
+        run: |
+          SETTINGS="$(find . -maxdepth 5 -type f -name settings.gradle.kts -print -quit)"
+
+          if [ -z "$SETTINGS" ]; then
+            echo "ERRO: settings.gradle.kts nao encontrado."
+            echo "Arquivos encontrados:"
+            find . -maxdepth 6 -type f | sort
+            exit 1
+          fi
+
+          DIR="$(dirname "$SETTINGS")"
+
+          echo "Projeto encontrado em: $DIR"
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Conferir estrutura
+        working-directory: ${{ steps.projeto.outputs.dir }}
+        shell: bash
+        run: |
+          echo "PASTA DO PROJETO:"
+          pwd
+          ls -la
+
+          echo "PASTA APP:"
+          ls -la app
+
+      - name: Compilar APK
+        working-directory: ${{ steps.projeto.outputs.dir }}
+        shell: bash
+        run: |
+          gradle --no-daemon clean :app:assembleDebug --stacktrace
+
+      - name: Localizar APK gerado
+        working-directory: ${{ steps.projeto.outputs.dir }}
+        shell: bash
+        run: |
+          echo "APK GERADO:"
+          find app/build/outputs/apk -type f -name "*.apk" -print
+
+      - name: Salvar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LOTOMANIA-LARANJA-6-MODULOS-BORDAS
+          path: ${{ steps.projeto.outputs.dir }}/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
